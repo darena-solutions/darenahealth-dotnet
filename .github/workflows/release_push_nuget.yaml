@@ -2,7 +2,7 @@ name: Push DarenaHealth Nuget Packages
 
 on:
   release:
-    types: [ published ]
+    types: [published]
 
 env:
   OUTPUT_PATH: .output
@@ -12,7 +12,6 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-
       - name: Validate release tag format
         run: |
           TAG="${{ github.ref_name }}"
@@ -30,10 +29,16 @@ jobs:
         with:
           dotnet-version: 9.0.x
 
+      - name: NuGet login (OIDC -> temp API key)
+        uses: NuGet/login@v1
+        id: login
+        with:
+          user: ${{ env.NUGET_USER }}
+
       - name: Run Pack
-        run: | 
+        run: |
           dotnet pack /p:Version=$(echo "${{ github.ref_name }}" | sed -En 's/v(.*)/\1/p') -c Release --include-symbols --include-source -o ${{ env.OUTPUT_PATH }}
 
       - name: Publish to NuGet
         run: |
-          dotnet nuget push ${{ env.OUTPUT_PATH }}/*.nupkg -s https://api.nuget.org/v3/index.json -k ${{ secrets.NUGET_API_KEY }} --skip-duplicate
+          dotnet nuget push ${{ env.OUTPUT_PATH }}/*.nupkg -s https://api.nuget.org/v3/index.json --api-key ${{ steps.login.outputs.NUGET_API_KEY }} --skip-duplicate
