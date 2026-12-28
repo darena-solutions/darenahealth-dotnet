@@ -13,28 +13,29 @@ public class Encounter : BaseDto
     /// </summary>
     public Encounter()
     {
-        CptCodes = new List<CodeValue>();
-        NumeratorCodes = new List<CodeValue>();
-        Payers = new List<Payer>();
-        Medications = new List<Medication>();
         Allergies = new List<Allergy>();
-        Immunizations = new List<Immunization>();
+        CarePlanItems = new List<CarePlan>();
+        CareTeams = new List<CareTeam>();
         Communications = new List<Communication>();
+        Coverage = new List<Coverage>();
+        CptCodes = new List<CodeValue>();
+        DeviceRequests = new List<DeviceRequest>();
+        Devices = new List<Device>();
+        DiagnosticReports = new List<DiagnosticReport>();
+        Documents = new List<Document>();
+        Endpoints = new List<Endpoint>();
+        Goals = new List<Goal>();
+        Immunizations = new List<Immunization>();
+        Locations = new List<Location>();
+        MeasureFlag = new MeasureFlag();
+        Medications = new List<Medication>();
+        NumeratorCodes = new List<CodeValue>();
+        Observations = new List<Observation>();
+        Organizations = new List<Organization>();
+        Payers = new List<Payer>();
         Problems = new List<Problem>();
         Procedures = new List<Procedure>();
         ServiceRequests = new List<ServiceRequest>();
-        Observations = new List<Observation>();
-        CarePlanItems = new List<CarePlan>();
-        Devices = new List<Device>();
-        DeviceRequests = new List<DeviceRequest>();
-        Organizations = new List<Organization>();
-        CareTeams = new List<CareTeam>();
-        Goals = new List<Goal>();
-        Locations = new List<Location>();
-        DiagnosticReports = new List<DiagnosticReport>();
-        Coverage = new List<Coverage>();
-        Documents = new List<Document>();
-        Endpoints = new List<Endpoint>();
     }
 
     /// <summary>
@@ -231,4 +232,9 @@ public class Encounter : BaseDto
     /// Gets or sets the list of documents for encounter
     /// </summary>
     public List<Endpoint> Endpoints { get; set; }
+
+    /// <summary>
+    /// Gets or Sets the measure flags (like hospice, palliative care, long term care) for encounter
+    /// </summary>
+    public MeasureFlag MeasureFlag { get; set; }
 }
