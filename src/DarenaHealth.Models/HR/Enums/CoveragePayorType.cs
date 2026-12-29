@@ -10,14 +10,19 @@ public enum CoveragePayorType
     /// Organization
     /// </summary>
     Organization = 0,
-    
+
     /// <summary>
-    /// Patient	
+    /// Patient
     /// </summary>
     Patient = 1,
-    
+
     /// <summary>
-    /// RelatedPerson	
+    /// RelatedPerson
     /// </summary>
     RelatedPerson = 2,
+
+    /// <summary>
+    /// NAIC Identifier
+    /// </summary>
+    NAIC = 3,
 }
