@@ -295,4 +295,10 @@ public enum CodingSystem
     /// http://hl7.org/fhir/CodeSystem/task-code
     /// </summary>
     TaskCode = 57,
+
+    /// <summary>
+    /// Healthcare Common Procedure Coding System (HCPCS)
+    /// https://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets
+    /// </summary>
+    HCPCS = 58,
 }
